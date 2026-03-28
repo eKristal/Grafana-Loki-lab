@@ -32,7 +32,7 @@ services:
   log-generator:
     image: mingrammer/flog:0.4.3
     container_name: log-generator
-    command: -f json -t log -d 1s -l  # JSON formaat, 1 rida sekundis, lõputult
+    command: -f json -d 1s -l  # JSON formaat, 1 rida sekundis, lõputult
     labels:
       logging: "promtail"
     networks:
@@ -64,7 +64,7 @@ services:
       - monitoring
 
   promtail:
-    image: grafana/promtail:2.9.3
+    image: grafana/promtail:2.8.2
     container_name: promtail
     volumes:
       - /var/log:/var/log:ro                             # Hosti logid (ainult Linux!)

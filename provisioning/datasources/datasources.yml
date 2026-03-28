@@ -18,7 +18,7 @@ datasources:
           # Regex otsib logidest trace ID'd erinevates formaatides:
           # trace_id=abc123, traceId: abc123, "traceID":"abc123" jne
           # Kui HotROD ei logi trace ID'd, siis linki ei ilmu — see on OK
-          matcherRegex: "(?i)trace[_-]?id[\"=: ]+([a-f0-9]{16,32})"
+          matcherRegex: "trace[_-]?id[\"=: ]+([A-Fa-f0-9]{16,32})"
           url: "$${__value.raw}"
           datasourceUid: tempo    # Klõps trace ID'l → avab Tempo
 
